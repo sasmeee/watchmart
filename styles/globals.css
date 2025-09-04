@@ -1,47 +1,49 @@
-body{
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
-main{
-    flex: 1;
+main {
+  flex: 1;
 }
 
 .navbar {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    align-items: center;
-    background: #222;
-    padding: 1rem 2rem;
-    color: #fff;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  align-items: center;
+  background: #222;
+  padding: 1rem 2rem;
+  color: #fff;
 }
 
 .navbar-brand a {
-    color: #fff;
-    font-size: 1.5rem;
-    text-decoration: none;
-    font-weight: bold;
+  color: #fff;
+  font-size: 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .navbar-links {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-    margin: 0;
-    padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
 }
 
 .navbar-links a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 1rem;
-    transition: color 0.2s;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
 }
 
 .navbar-links a:hover {
-    color: #ffd700;
+  color: #ffd700;
 }
