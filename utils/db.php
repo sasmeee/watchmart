@@ -3,7 +3,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$database = "students";
+$database = "watchmartdb";
 
 $conn = new mysqli($host, $user, $pass, $database);
 
