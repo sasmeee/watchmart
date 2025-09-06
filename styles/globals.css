@@ -47,3 +47,90 @@ main {
 .navbar-links a:hover {
   color: #ffd700;
 }
+
+.footer {
+  background-color: #f9f9f9;
+  padding: 30px 20px;
+  border-top: 2px solid #ccc;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: auto;
+  text-align: left;
+}
+
+/* Quick Links */
+.footer-links h3 {
+  margin-bottom: 15px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #0077cc;
+}
+
+/* Newsletter */
+.footer-newsletter h3 {
+  margin-bottom: 15px;
+}
+
+.footer-newsletter form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-newsletter input {
+  padding: 10px;
+  border: 1px solid #999;
+  border-radius: 5px;
+  width: 220px;
+}
+
+.footer-newsletter button {
+  padding: 10px;
+  background-color: #0077cc;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 120px;
+}
+
+.footer-newsletter button:hover {
+  background-color: #005fa3;
+}
+
+/* Divider */
+.footer hr {
+  margin: 25px auto;
+  border: 0;
+  height: 1px;
+  background: #ccc;
+  width: 90%;
+}
+
+/* Copyright */
+.footer .copyright {
+  font-size: 14px;
+  color: #555;
+}
