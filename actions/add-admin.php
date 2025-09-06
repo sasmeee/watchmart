@@ -1,5 +1,5 @@
 <?php
-include './utils/db.php';
+include '../utils/db.php';
 session_start();
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -29,9 +29,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $conn->close();
 
-    header("Location: admin.php");
+    header("Location: ../admin.php");
     exit();
 } else {
-    header("Location: admin.php");
+    header("Location: ../admin.php");
     exit();
 }

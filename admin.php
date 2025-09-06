@@ -221,7 +221,7 @@ session_start();
     $modalTitle = "Add New Product";
     $modalContent = "
         <div class='modal-form'>
-            <form method='POST' action='add-product.php' class='product-form'>
+            <form method='POST' action='./actions/add-product.php' class='product-form'>
                 <label for='product_id'>Product ID</label>
                 <input type='text' id='product_id' name='product_id' required>
 
@@ -247,7 +247,7 @@ session_start();
     $modalTitle = "Update Product";
     $modalContent = "
         <div class='modal-form'>
-            <form method='POST' action='update-product.php' class='product-form'>
+            <form method='POST' action='./actions/update-product.php' class='product-form'>
                 <label for='product_id_update'>Product ID</label>
                 <input type='text' id='product_id_update' name='product_id' readonly required>
 
@@ -274,7 +274,7 @@ session_start();
     $modalContent = "
     <div class='modal-form'>
         <p>Are you sure you want to delete this product?</p>
-        <form method='POST' action='delete-product.php' id='deleteProductForm'>
+        <form method='POST' action='./actions/delete-product.php' id='deleteProductForm'>
             <input type='hidden' name='product_id' id='delete_product_id'>
             <div class='modal-actions'>
                 <button type='button' class='delbtn-cancel' onclick=\"closeModal('deleteProductModal')\">Cancel</button>
@@ -292,7 +292,7 @@ session_start();
     $modalTitle = "Add New Admin";
     $modalContent = "
         <div class='modal-form'>
-            <form method='POST' action='add-admin.php' class='admin-form'>
+            <form method='POST' action='./actions/add-admin.php' class='admin-form'>
 
                 <label for='admin_name'>Admin Name</label>
                 <input type='text' id='admin_name' name='admin_name' required>
@@ -317,7 +317,7 @@ session_start();
     $modalContent = "
     <div class='modal-form'>
         <p>Are you sure you want to delete this admin?</p>
-        <form method='POST' action='delete-admin.php' id='deleteAdminForm'>
+        <form method='POST' action='./actions/delete-admin.php' id='deleteAdminForm'>
             <input type='hidden' name='admin_id' id='delete_admin_id'>
             <div class='modal-actions'>
                 <button type='button' class='delbtn-cancel' onclick=\"closeModal('deleteAdminModal')\">Cancel</button>
@@ -336,7 +336,7 @@ session_start();
     $modalContent = "
     <div class='modal-form'>
         <p>Are you sure you want to delete this user?</p>
-        <form method='POST' action='delete-user.php' id='deleteUserForm'>
+        <form method='POST' action='./actions/delete-user.php' id='deleteUserForm'>
             <input type='hidden' name='user_id' id='delete_user_id'>
             <div class='modal-actions'>
                 <button type='button' class='delbtn-cancel' onclick=\"closeModal('deleteUserModal')\">Cancel</button>
