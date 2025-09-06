@@ -1,0 +1,57 @@
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+}
+
+.btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Primary (black) */
+.btn-primary {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+.btn-primary img {
+  filter: brightness(0) invert(1); /* make icon white */
+}
+.btn-primary:hover {
+  background: #1f2937;
+}
+
+/* Secondary (light) */
+.btn-secondary {
+  background: #ffffff;
+  color: #111827;
+  border-color: #e5e7eb;
+}
+.btn-secondary img {
+  filter: brightness(0); /* make icon black */
+}
+.btn-secondary:hover {
+  background: #f9fafb;
+}
+
+/* Danger (red) */
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+.btn-danger img {
+  filter: brightness(0) invert(1); /* make icon white */
+}
+.btn-danger:hover {
+  background: #b91c1c;
+}
