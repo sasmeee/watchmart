@@ -1,0 +1,89 @@
+.contact-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+    color: #fff;
+}
+
+/* Headings - bold iOS-style look */
+.contact-section h2 {
+    font-size: 36px;
+    font-weight: 700; /* bold like iOS */
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+}
+
+/* Subtitle - lighter iOS-style */
+.contact-section .subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    color: #d1c7b7;
+    margin-bottom: 40px;
+}
+
+.contact-cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+/* Glassmorphism cards with subtle shadow */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 30px 20px;
+    border-radius: 25px;
+    width: 260px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Hover effect for luxury feel */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #ffd700;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    font-weight: 600; /* medium-bold iOS feel */
+    color: #ffd700;
+}
+
+.card p a {
+    text-decoration: none;
+    color: #ffd700;
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 14px;
+    color: #e0d8c0;
+    font-weight: 400; /* light, readable iOS-style text */
+}
+
+.map-container iframe {
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+@media screen and (max-width: 768px) {
+    .contact-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
