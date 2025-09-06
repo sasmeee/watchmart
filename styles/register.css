@@ -1,0 +1,84 @@
+/* Container for the sign-up form */
+.login-box {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 350px;
+    text-align: center;
+}
+
+/* Heading style */
+.login-box h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Input field container */
+.input-box {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Label style */
+.input-box label {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Input field style */
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box; /* To ensure padding doesn't affect the width */
+}
+
+/* Focus state for inputs */
+.input-box input:focus, .input-box select:focus {
+    border-color: #4e54c8;
+    outline: none;
+    box-shadow: 0 0 5px rgba(78,84,200,0.4);
+}
+
+/* Button style */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #4e54c8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button hover effect */
+.btn:hover {
+    background: #3b40a0;
+}
+
+/* Links container */
+.extra-links {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Link style */
+.extra-links a {
+    color: #4e54c8;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: color 0.3s;
+}
+
+/* Link hover effect */
+.extra-links a:hover {
+    color: #222;
+}
