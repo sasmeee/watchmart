@@ -17,7 +17,7 @@
       <!-- Newsletter -->
       <div class="footer-newsletter">
         <h3>Subscribe to Newsletter</h3>
-        <form>
+        <form class="form-content">
           <input type="email" placeholder="Enter your email.." required>
           <button type="submit">Subscribe</button>
         </form>

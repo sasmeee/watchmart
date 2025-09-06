@@ -61,8 +61,6 @@ h2 {
   color: #111827;
 }
 
-
-
 /* ====== TABLE ====== */
 .table-container {
   max-height: 280px;
@@ -133,35 +131,7 @@ td button img {
 }
 
 /* ====== FORMS ====== */
-.product-form,
-.admin-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
 
-.product-form label,
-.admin-form label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #374151;
-}
-
-.product-form input,
-.admin-form input {
-  padding: 0.625rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  font-size: 0.9rem;
-  background: #ffffff;
-  transition: border-color 0.2s;
-}
-
-.product-form input:focus,
-.admin-form input:focus {
-  border-color: #111827;
-  outline: none;
-}
 
 /* ====== ALERTS ====== */
 .alert {

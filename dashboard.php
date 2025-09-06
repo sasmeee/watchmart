@@ -1,3 +1,12 @@
+<?php
+$userId = 101;
+$username = "testuser";
+$name = "John Doe";
+$email = "johndoe@example.com";
+$dob = "2000-05-15";
+$gender = "M";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,6 +14,9 @@
     <title>Dashboard - WatchMart</title>
     <link rel="stylesheet" href="styles/globals.css">
     <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/modal.css">
+    <link rel="stylesheet" href="styles/form.css">
+    <link rel="stylesheet" href="styles/button.css">
 </head>
 
 <body>
@@ -35,7 +47,10 @@
                                 <p>Email</p>
                             </div>
                         </div>
-                        <button>Edit Profile</button>
+                        <button class="btn btn-primary" onclick="openModal('editProfileModal')">
+                            <img src="./public/edit.svg" alt="Edit" />
+                            Edit Profile
+                        </button>
                     </div>
                 </div>
             </section>
@@ -46,6 +61,53 @@
     </main>
 
     <?php include './components/footer.php' ?>
+
+    <?php
+    $modalId = "editProfileModal";
+    $modalTitle = "Edit Profile";
+    $modalContent = "
+        <form method='POST' action='#' class='form-content'>
+            <label>User ID</label>
+            <input type='text' name='user_id' value='{$userId}' readonly>
+
+            <label>Username</label>
+            <input type='text' name='username' value='" . htmlspecialchars($username, ENT_QUOTES) . "' readonly>
+
+            <label>Name</label>
+            <input type='text' name='name' value='" . htmlspecialchars($name, ENT_QUOTES) . "' required>
+
+            <label>Email</label>
+            <input type='email' name='email' value='" . htmlspecialchars($email, ENT_QUOTES) . "' required>
+
+            <label>Date of Birth</label>
+            <input type='date' name='dob' value='{$dob}' required>
+
+            <label>Gender</label>
+            <select name='gender' required>
+                <option value='M' " . ($gender === 'M' ? 'selected' : '') . ">Male</option>
+                <option value='F' " . ($gender === 'F' ? 'selected' : '') . ">Female</option>
+                <option value='O' " . ($gender === 'O' ? 'selected' : '') . ">Other</option>
+            </select>
+
+            <button type='submit' class='btn btn-primary'>Save Changes</button>
+        </form>
+    ";
+    include 'components/modal.php';
+    ?>
+
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.style.display = "flex";
+            setTimeout(() => modal.classList.add("show"), 10);
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove("show");
+            setTimeout(() => modal.style.display = "none", 300);
+        }
+    </script>
 </body>
 
 </html>

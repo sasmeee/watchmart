@@ -1,0 +1,27 @@
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-content label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-content input,
+.form-content select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  background: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.form-content input:focus,
+.form-content select:focus {
+  border-color: #111827;
+  outline: none;
+}

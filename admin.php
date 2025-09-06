@@ -11,6 +11,7 @@ session_start();
     <link rel="stylesheet" href="styles/globals.css">
     <link rel="stylesheet" href="styles/admin.css">
     <link rel="stylesheet" href="styles/modal.css">
+    <link rel="stylesheet" href="styles/form.css">
     <link rel="stylesheet" href="styles/button.css">
 </head>
 
@@ -225,7 +226,7 @@ session_start();
             'id' => 'addProductModal',
             'title' => 'Add New Product',
             'content' => "
-            <form method='POST' action='./actions/add-product.php' class='product-form'>
+            <form method='POST' action='./actions/add-product.php' class='form-content'>
                 <label>Product ID</label>
                 <input type='number' name='product_id' required>
                 <label>Product Name</label>
@@ -241,7 +242,7 @@ session_start();
             'id' => 'updateProductModal',
             'title' => 'Update Product',
             'content' => "
-            <form method='POST' action='./actions/update-product.php' class='product-form'>
+            <form method='POST' action='./actions/update-product.php' class='form-content'>
                 <label>Product ID</label>
                 <input type='text' id='product_id_update' name='product_id' readonly required>
                 <label>Product Name</label>
@@ -270,7 +271,7 @@ session_start();
             'id' => 'addAdminModal',
             'title' => 'Add New Admin',
             'content' => "
-            <form method='POST' action='./actions/add-admin.php' class='admin-form'>
+            <form method='POST' action='./actions/add-admin.php' class='form-content'>
                 <label>Admin Name</label>
                 <input type='text' name='admin_name' required>
                 <label>Admin Username</label>
