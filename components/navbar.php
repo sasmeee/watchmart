@@ -9,7 +9,7 @@
         <li><a href="/contact.php">Contact Us</a></li>
         <li><a href="/login.php">Login</a></li>
         <li><a href="/register.php">Register</a></li>
-        <li><a href="#">Dashboard User</a></li>
+        <li><a href="/dashboard.php">Dashboard User</a></li>
         <li><a href="/admin.php">Dashboard Admin</a></li>
     </ul>
 </nav>

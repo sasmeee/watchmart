@@ -10,6 +10,8 @@ session_start();
     <title>Admin - WatchMart</title>
     <link rel="stylesheet" href="styles/globals.css">
     <link rel="stylesheet" href="styles/admin.css">
+    <link rel="stylesheet" href="styles/modal.css">
+    <link rel="stylesheet" href="styles/button.css">
 </head>
 
 <body>
@@ -22,13 +24,16 @@ session_start();
 
             <!-- Main admin container -->
             <section class="admin-container">
-                <h1>Welcome, Admin!</h1>
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>You can manage products, admins and users from here</p>
+                </div>
 
-                <!-- product list -->
+                <!-- PRODUCT LIST -->
                 <div class="product-list">
                     <div class="product-list-header">
                         <h2>Product List</h2>
-                        <button class="add-product-btn" onclick="openModal('addProductModal')">
+                        <button class="btn btn-primary" onclick="openModal('addProductModal')">
                             <img src="./public/add.svg" alt="Add" />
                             Add Product
                         </button>
@@ -49,7 +54,6 @@ session_start();
                                 <?php
                                 $sql = "SELECT * FROM products";
                                 $result = $conn->query($sql);
-
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
                                 ?>
@@ -65,7 +69,7 @@ session_start();
                                             <td class="action-buttons">
                                                 <button
                                                     aria-label="Edit"
-                                                    class="edit-btn"
+                                                    class="btn btn-secondary"
                                                     data-id="<?php echo $row['prodId']; ?>"
                                                     data-name="<?php echo htmlspecialchars($row['prodName'], ENT_QUOTES); ?>"
                                                     data-image="<?php echo htmlspecialchars($row['prodImage'], ENT_QUOTES); ?>"
@@ -75,7 +79,7 @@ session_start();
                                                 </button>
                                                 <button
                                                     aria-label="Delete"
-                                                    class="delete-btn"
+                                                    class="btn btn-danger"
                                                     data-id="<?php echo $row['prodId']; ?>"
                                                     onclick="openDeleteModal(this, 'product')">
                                                     <img src="./public/delete.svg" alt="delete" height="20">
@@ -93,11 +97,11 @@ session_start();
                     </div>
                 </div>
 
-                <!-- admins list -->
+                <!-- ADMIN LIST -->
                 <div class="admin-list">
                     <div class="admin-list-header">
                         <h2>Admin List</h2>
-                        <button class="add-admin-btn" onclick="openModal('addAdminModal')">
+                        <button class="btn btn-primary" onclick="openModal('addAdminModal')">
                             <img src="./public/add.svg" alt="Add" />
                             Add Admin
                         </button>
@@ -116,7 +120,6 @@ session_start();
                                 <?php
                                 $sql = "SELECT * FROM admins";
                                 $result = $conn->query($sql);
-
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
                                 ?>
@@ -127,7 +130,7 @@ session_start();
                                             <td class="action-buttons">
                                                 <button
                                                     aria-label="Delete"
-                                                    class="delete-btn"
+                                                    class="btn btn-danger"
                                                     data-id="<?php echo $row['aid']; ?>"
                                                     onclick="openDeleteModal(this, 'admin')">
                                                     <img src="./public/delete.svg" alt="delete" height="20">
@@ -137,7 +140,7 @@ session_start();
                                 <?php
                                     }
                                 } else {
-                                    echo "<tr><td colspan='5'>No Admins found</td></tr>";
+                                    echo "<tr><td colspan='4'>No Admins found</td></tr>";
                                 }
                                 ?>
                             </tbody>
@@ -145,7 +148,7 @@ session_start();
                     </div>
                 </div>
 
-                <!-- users list -->
+                <!-- USERS LIST -->
                 <div class="users-list">
                     <div class="users-list-header">
                         <h2>Registered Users</h2>
@@ -166,7 +169,6 @@ session_start();
                                 <?php
                                 $sql = "SELECT * FROM users";
                                 $result = $conn->query($sql);
-
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
                                 ?>
@@ -179,7 +181,7 @@ session_start();
                                             <td class="action-buttons">
                                                 <button
                                                     aria-label="Delete"
-                                                    class="delete-btn"
+                                                    class="btn btn-danger"
                                                     data-id="<?php echo $row['uid']; ?>"
                                                     onclick="openDeleteModal(this, 'user')">
                                                     <img src="./public/delete.svg" alt="delete" height="20">
@@ -189,7 +191,7 @@ session_start();
                                 <?php
                                     }
                                 } else {
-                                    echo "<tr><td colspan='5'>No Users found</td></tr>";
+                                    echo "<tr><td colspan='6'>No Users found</td></tr>";
                                 }
                                 ?>
                             </tbody>
@@ -197,7 +199,7 @@ session_start();
                     </div>
                 </div>
 
-                <!-- Display session message -->
+                <!-- SESSION ALERT -->
                 <?php if (isset($_SESSION['msg'])): ?>
                     <div id="sessionAlert" class="alert <?php echo $_SESSION['status'] === 'success' ? 'alert-success' : 'alert-error'; ?>">
                         <?php echo htmlspecialchars($_SESSION['msg']); ?>
@@ -206,6 +208,7 @@ session_start();
                     unset($_SESSION['msg'], $_SESSION['status']);
                     ?>
                 <?php endif; ?>
+
             </section>
 
             <!-- Right empty column -->
@@ -215,140 +218,103 @@ session_start();
 
     <?php include './components/footer.php' ?>
 
-    <!-- Add Product Modal -->
+    <!-- MODALS -->
     <?php
-    $modalId = "addProductModal";
-    $modalTitle = "Add New Product";
-    $modalContent = "
-        <div class='modal-form'>
+    $modals = [
+        [
+            'id' => 'addProductModal',
+            'title' => 'Add New Product',
+            'content' => "
             <form method='POST' action='./actions/add-product.php' class='product-form'>
-                <label for='product_id'>Product ID</label>
-                <input type='text' id='product_id' name='product_id' required>
-
-                <label for='product_name'>Product Name</label>
-                <input type='text' id='product_name' name='product_name' required>
-
-                <label for='product_image'>Product Image Link</label>
-                <input type='url' id='product_image' name='product_image' required>
-
-                <label for='product_price'>Product Price</label>
-                <input type='number' step='0.01' id='product_price' name='product_price' required>
-
-                <button type='submit' class='btn-create'>Create Product</button>
-            </form>
-        </div>
-    ";
-    include 'components/modal.php';
-    ?>
-
-    <!-- Update Product Modal -->
-    <?php
-    $modalId = "updateProductModal";
-    $modalTitle = "Update Product";
-    $modalContent = "
-        <div class='modal-form'>
+                <label>Product ID</label>
+                <input type='number' name='product_id' required>
+                <label>Product Name</label>
+                <input type='text' name='product_name' required>
+                <label>Product Image Link</label>
+                <input type='url' name='product_image' required>
+                <label>Product Price</label>
+                <input type='number' step='0.01' name='product_price' required>
+                <button type='submit' class='btn btn-primary'>Create Product</button>
+            </form>"
+        ],
+        [
+            'id' => 'updateProductModal',
+            'title' => 'Update Product',
+            'content' => "
             <form method='POST' action='./actions/update-product.php' class='product-form'>
-                <label for='product_id_update'>Product ID</label>
+                <label>Product ID</label>
                 <input type='text' id='product_id_update' name='product_id' readonly required>
-
-                <label for='product_name_update'>Product Name</label>
+                <label>Product Name</label>
                 <input type='text' id='product_name_update' name='product_name' required>
-
-                <label for='product_image_update'>Product Image Link</label>
+                <label>Product Image Link</label>
                 <input type='url' id='product_image_update' name='product_image' required>
-
-                <label for='product_price_update'>Product Price</label>
+                <label>Product Price</label>
                 <input type='number' step='0.01' id='product_price_update' name='product_price' required>
-
-                <button type='submit' class='btn-update'>Update Product</button>
-            </form>
-        </div>
-    ";
-    include 'components/modal.php';
-    ?>
-
-    <!-- Delete Product Modal -->
-    <?php
-    $modalId = "deleteProductModal";
-    $modalTitle = "Confirm Delete";
-    $modalContent = "
-    <div class='modal-form'>
-        <p>Are you sure you want to delete this product?</p>
-        <form method='POST' action='./actions/delete-product.php' id='deleteProductForm'>
-            <input type='hidden' name='product_id' id='delete_product_id'>
-            <div class='modal-actions'>
-                <button type='button' class='delbtn-cancel' onclick=\"closeModal('deleteProductModal')\">Cancel</button>
-                <button type='submit' class='delbtn-delete'>Yes, Delete</button>
-            </div>
-        </form>
-    </div>
-    ";
-    include 'components/modal.php';
-    ?>
-
-    <!-- Add Admin Modal -->
-    <?php
-    $modalId = "addAdminModal";
-    $modalTitle = "Add New Admin";
-    $modalContent = "
-        <div class='modal-form'>
+                <button type='submit' class='btn btn-primary'>Update Product</button>
+            </form>"
+        ],
+        [
+            'id' => 'deleteProductModal',
+            'title' => 'Confirm Delete',
+            'content' => "
+            <p>Are you sure you want to delete this product?</p>
+            <form method='POST' action='./actions/delete-product.php' id='deleteProductForm'>
+                <input type='hidden' name='product_id' id='delete_product_id'>
+                <div class='modal-actions'>
+                    <button type='button' class='btn btn-secondary' onclick=\"closeModal('deleteProductModal')\">Cancel</button>
+                    <button type='submit' class='btn btn-danger'>Yes, Delete</button>
+                </div>
+            </form>"
+        ],
+        [
+            'id' => 'addAdminModal',
+            'title' => 'Add New Admin',
+            'content' => "
             <form method='POST' action='./actions/add-admin.php' class='admin-form'>
+                <label>Admin Name</label>
+                <input type='text' name='admin_name' required>
+                <label>Admin Username</label>
+                <input type='text' name='admin_username' required>
+                <label>Admin Password</label>
+                <input type='password' name='admin_password' required>
+                <button type='submit' class='btn btn-primary'>Create Admin</button>
+            </form>"
+        ],
+        [
+            'id' => 'deleteAdminModal',
+            'title' => 'Confirm Delete',
+            'content' => "
+            <p>Are you sure you want to delete this admin?</p>
+            <form method='POST' action='./actions/delete-admin.php' id='deleteAdminForm'>
+                <input type='hidden' name='admin_id' id='delete_admin_id'>
+                <div class='modal-actions'>
+                    <button type='button' class='btn btn-secondary' onclick=\"closeModal('deleteAdminModal')\">Cancel</button>
+                    <button type='submit' class='btn btn-danger'>Yes, Delete</button>
+                </div>
+            </form>"
+        ],
+        [
+            'id' => 'deleteUserModal',
+            'title' => 'Confirm Delete',
+            'content' => "
+            <p>Are you sure you want to delete this user?</p>
+            <form method='POST' action='./actions/delete-user.php' id='deleteUserForm'>
+                <input type='hidden' name='user_id' id='delete_user_id'>
+                <div class='modal-actions'>
+                    <button type='button' class='btn btn-secondary' onclick=\"closeModal('deleteUserModal')\">Cancel</button>
+                    <button type='submit' class='btn btn-danger'>Yes, Delete</button>
+                </div>
+            </form>"
+        ]
+    ];
 
-                <label for='admin_name'>Admin Name</label>
-                <input type='text' id='admin_name' name='admin_name' required>
-                
-                <label for='admin_username'>Admin Username</label>
-                <input type='text' id='admin_username' name='admin_username' required>
-
-                <label for='admin_password'>Admin Password</label>
-                <input type='password' id='admin_password' name='admin_password' required>
-
-                <button type='submit' class='btn-create'>Create Admin</button>
-            </form>
-        </div>
-    ";
-    include 'components/modal.php';
+    foreach ($modals as $modal) {
+        $modalId = $modal['id'];
+        $modalTitle = $modal['title'];
+        $modalContent = $modal['content'];
+        include 'components/modal.php';
+    }
     ?>
-
-    <!-- Delete Admin Modal -->
-    <?php
-    $modalId = "deleteAdminModal";
-    $modalTitle = "Confirm Delete";
-    $modalContent = "
-    <div class='modal-form'>
-        <p>Are you sure you want to delete this admin?</p>
-        <form method='POST' action='./actions/delete-admin.php' id='deleteAdminForm'>
-            <input type='hidden' name='admin_id' id='delete_admin_id'>
-            <div class='modal-actions'>
-                <button type='button' class='delbtn-cancel' onclick=\"closeModal('deleteAdminModal')\">Cancel</button>
-                <button type='submit' class='delbtn-delete'>Yes, Delete</button>
-            </div>
-        </form>
-    </div>
-    ";
-    include 'components/modal.php';
-    ?>
-
-    <!-- Delete User Modal -->
-    <?php
-    $modalId = "deleteUserModal";
-    $modalTitle = "Confirm Delete";
-    $modalContent = "
-    <div class='modal-form'>
-        <p>Are you sure you want to delete this user?</p>
-        <form method='POST' action='./actions/delete-user.php' id='deleteUserForm'>
-            <input type='hidden' name='user_id' id='delete_user_id'>
-            <div class='modal-actions'>
-                <button type='button' class='delbtn-cancel' onclick=\"closeModal('deleteUserModal')\">Cancel</button>
-                <button type='submit' class='delbtn-delete'>Yes, Delete</button>
-            </div>
-        </form>
-    </div>
-    ";
-    include 'components/modal.php';
-    ?>
-
-
 
     <script>
         function openModal(id) {
@@ -360,57 +326,30 @@ session_start();
         function closeModal(id) {
             const modal = document.getElementById(id);
             modal.classList.remove("show");
-            setTimeout(() => {
-                modal.style.display = "none";
-            }, 300);
+            setTimeout(() => modal.style.display = "none", 300);
         }
 
         function openUpdateModal(button) {
-            const id = button.dataset.id;
-            const name = button.dataset.name;
-            const image = button.dataset.image;
-            const price = button.dataset.price;
-
-            document.getElementById('product_id_update').value = id;
-            document.getElementById('product_name_update').value = name;
-            document.getElementById('product_image_update').value = image;
-            document.getElementById('product_price_update').value = price;
-
+            document.getElementById('product_id_update').value = button.dataset.id;
+            document.getElementById('product_name_update').value = button.dataset.name;
+            document.getElementById('product_image_update').value = button.dataset.image;
+            document.getElementById('product_price_update').value = button.dataset.price;
             openModal('updateProductModal');
         }
 
-        // Close when clicking outside
-        window.onclick = function(event) {
-            const modals = ['addProductModal', 'updateProductModal', 'deleteProductModal', 'addAdminModal', 'deleteAdminModal', 'deleteUserModal'];
-            modals.forEach(id => {
-                const modal = document.getElementById(id);
-                if (event.target === modal) closeModal(id);
-            });
-        }
-
-        // Hide session alert after 10 seconds
-        const alertBox = document.getElementById('sessionAlert');
-        if (alertBox) {
-            setTimeout(() => {
-                alertBox.classList.add('fade-out');
-                setTimeout(() => alertBox.remove(), 500);
-            }, 10000);
-        }
-
-        function openDeleteModal(button, type = 'product') {
+        function openDeleteModal(button, type) {
             const id = button.dataset.id;
-
-            if (type === 'product') {
-                document.getElementById('delete_product_id').value = id;
-                openModal('deleteProductModal');
-            } else if (type === 'admin') {
-                document.getElementById('delete_admin_id').value = id;
-                openModal('deleteAdminModal');
-            } else if (type === 'user') {
-                document.getElementById('delete_user_id').value = id;
-                openModal('deleteUserModal');
-            }
+            if (type === 'product') document.getElementById('delete_product_id').value = id, openModal('deleteProductModal');
+            else if (type === 'admin') document.getElementById('delete_admin_id').value = id, openModal('deleteAdminModal');
+            else if (type === 'user') document.getElementById('delete_user_id').value = id, openModal('deleteUserModal');
         }
+
+        // Hide session alert after 5s
+        const alertBox = document.getElementById('sessionAlert');
+        if (alertBox) setTimeout(() => {
+            alertBox.classList.add('fade-out');
+            setTimeout(() => alertBox.remove(), 500);
+        }, 5000); // 5000ms for 5s
     </script>
 
 </body>
