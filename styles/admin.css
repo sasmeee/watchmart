@@ -1,0 +1,367 @@
+/* ====== GRID LAYOUT ====== */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+  gap: 16px;
+}
+
+.admin-grid > div:first-child,
+.admin-grid > div:last-child {
+  grid-column: span 1;
+}
+
+.admin-container {
+  grid-column: span 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0;
+}
+
+/* ====== PRODUCT LIST CARD ====== */
+.product-list, 
+.admin-list,
+.users-list {
+  width: 100%;
+  padding: 24px 32px;
+  background: #f8fafc;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-list-header,
+.admin-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* ====== HEADINGS ====== */
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+/* ====== ADD PRODUCT BUTTON ====== */
+.add-product-btn, 
+.add-admin-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #007aff;
+  background: linear-gradient(180deg, #fdfdfd 0%, #f2f2f7 100%);
+  border: 1px solid #d1d1d6;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.add-product-btn img,
+.add-admin-btn img {
+  width: 24px;
+  height: 24px;
+  filter: invert(32%) sepia(99%) saturate(2616%) hue-rotate(201deg)
+    brightness(96%) contrast(98%);
+}
+
+/* ====== TABLE WRAPPER ====== */
+.table-container {
+  max-height: 280px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Sticky table header */
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 1px solid #d2e3e9;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Body rows */
+tbody td {
+  text-align: center;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ====== TABLE ACTION BUTTONS ====== */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+td button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 1px solid #e5e5ea;
+  border-radius: 50%;
+  background: #f2f2f7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: background 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+td button:hover,
+td button:focus {
+  background: #e5e5ea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+td button img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== Modal Styles ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #22223b;
+  margin-bottom: 10px;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px 10px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fdfdfd 0%, #f2f2f7 100%);
+  color: #007aff;
+  border: 1px solid #d1d1d6;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  background: #e5e5ea;
+  color: #005bb5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-form,
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  width: 330px;
+  gap: 16px;
+}
+
+.product-form label,
+.admin-form label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #22223b;
+  margin-bottom: 4px;
+}
+
+.product-form input,
+.admin-form input {
+  padding: 10px 12px;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  resize: vertical;
+}
+
+.product-form input:focus,
+.admin-form input:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.08);
+}
+
+.product-form button[type="submit"],
+.admin-form button[type="submit"] {
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #007aff 0%, #005bb5 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.08);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.product-form button[type="submit"]:hover,
+.product-form button[type="submit"]:focus {
+  background: linear-gradient(180deg, #005bb5 0%, #007aff 100%);
+  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.12);
+}
+
+.product-form .error-message {
+  color: #d90429;
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 4px;
+}
+
+/* Base alert style */
+.alert {
+  position: fixed;          
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  min-width: 220px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Success alert */
+.alert-success {
+  background: #e6ffed;
+  color: #027a48;
+  border: 1px solid #a6f4c5;
+}
+
+/* Error alert */
+.alert-error {
+  background: #ffe6e6;
+  color: #b42318;
+  border: 1px solid #fca5a5;
+}
+
+/* Fade-out + slide-up effect */
+.alert.fade-out {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.delbtn-cancel {
+  background: linear-gradient(180deg, #fdfdfd 0%, #f2f2f7 100%);
+  color: #d32f2f;
+  padding: 8px 16px;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 8px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(211, 47, 47, 0.08);
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.delbtn-cancel:hover,
+.delbtn-cancel:focus {
+  background: #ffeaea;
+  color: #a31515;
+  box-shadow: 0 4px 16px rgba(211, 47, 47, 0.12);
+}
+
+.delbtn-delete {
+  background: linear-gradient(180deg, #007aff 0%, #005bb5 100%);
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 8px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.08);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.delbtn-delete:hover,
+.delbtn-delete:focus {
+  background: linear-gradient(180deg, #005bb5 0%, #007aff 100%);
+  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.12);
+}

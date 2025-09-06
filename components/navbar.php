@@ -10,6 +10,6 @@
         <li><a href="/login.php">Login</a></li>
         <li><a href="/register.php">Register</a></li>
         <li><a href="#">Dashboard User</a></li>
-        <li><a href="#">Dashboard Admin</a></li>
+        <li><a href="/admin.php">Dashboard Admin</a></li>
     </ul>
 </nav>

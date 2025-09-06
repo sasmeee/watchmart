@@ -1,0 +1,28 @@
+.about-section {
+    background-color: black;
+    padding: 40px 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns: text + image */
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto; /* center the grid */
+    padding: 0 20px; /* small side padding */
+}
+
+.about-grid > div:first-child {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.about-grid > div:last-child img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
