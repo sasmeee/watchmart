@@ -3,59 +3,85 @@ include '../utils/db.php';
 session_start();
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $firstName = $_POST['first-name'];
-    $lastName = $_POST['last-name'];
-    $email = $_POST['email'];
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    $dob = $_POST['dob'];
-    $gender = $_POST['gender'];
-    $location = $_POST['location'];
+    $firstName = trim($_POST['first-name'] ?? '');
+    $lastName  = trim($_POST['last-name'] ?? '');
+    $email     = trim($_POST['email'] ?? '');
+    $username  = trim($_POST['username'] ?? '');
+    $password  = trim($_POST['password'] ?? '');
+    $dob       = $_POST['dob'] ?? null;
+    $gender    = $_POST['gender'] ?? '';
+    $location  = $_POST['location'] ?? '';
+    $role      = 0;
 
-    if (empty($firstName) || empty($lastName) || empty($email) || empty($username) || empty($password) || empty($dob) || empty($gender) || empty($location)) {
+    $genderValue = null;
+    if ($gender === 'male') {
+        $genderValue = 1;
+    } elseif ($gender === 'female') {
+        $genderValue = 0;
+    }
+
+    if (
+        empty($firstName) || empty($lastName) || empty($email) ||
+        empty($username) || empty($password) || empty($dob) ||
+        $genderValue === null || empty($location)
+    ) {
         $_SESSION['status'] = 'error';
         $_SESSION['msg'] = 'All fields are required!';
-        header("Location: ../register.php");
-        exit();
     } else {
-        $checkSql = "SELECT id FROM users WHERE email = ? OR username = ?";
+        $fullName = $firstName . ' ' . $lastName;
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        // check if username or email already exists
+        $checkSql = "SELECT email, username FROM users WHERE email = ? OR username = ?";
         $checkStmt = $conn->prepare($checkSql);
         $checkStmt->bind_param("ss", $email, $username);
         $checkStmt->execute();
-        $checkStmt->store_result();
+        $checkResult = $checkStmt->get_result();
 
-        if ($checkStmt->num_rows > 0) {
+        $emailExists = false;
+        $usernameExists = false;
+
+        while ($row = $checkResult->fetch_assoc()) {
+            if ($row['email'] === $email) {
+                $emailExists = true;
+            }
+            if ($row['username'] === $username) {
+                $usernameExists = true;
+            }
+        }
+
+        $checkStmt->close();
+
+        if ($emailExists && $usernameExists) {
             $_SESSION['status'] = 'error';
-            $_SESSION['msg'] = 'Email or Username already exists!';
-            $checkStmt->close();
-            $conn->close();
-            header("Location: ../register.php");
-            exit();
+            $_SESSION['msg'] = 'Email and Username already exist!';
+        } elseif ($emailExists) {
+            $_SESSION['status'] = 'error';
+            $_SESSION['msg'] = 'Email already exists!';
+        } elseif ($usernameExists) {
+            $_SESSION['status'] = 'error';
+            $_SESSION['msg'] = 'Username already exists!';
         } else {
-            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-            $name = $firstName . ' ' . $lastName;
-
-            $sql = "INSERT INTO users (name, email, username, password, date_of_birth, gender, location) VALUES (?, ?, ?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO users (name, email, username, password, date_of_birth, gender, location, role) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param("sssssis", $name, $email, $username, $hashedPassword, $dob, $gender, $location);
+            $stmt->bind_param("sssssssi", $fullName, $email, $username, $hashedPassword, $dob, $genderValue, $location, $role);
 
             if ($stmt->execute()) {
                 $_SESSION['status'] = 'success';
-                $_SESSION['msg'] = 'User registered successfully!';
-                $stmt->close();
-                $conn->close();
-                header("Location: ../login.php");
-                exit();
+                $_SESSION['msg'] = 'Account created successfully! You can now login.';
             } else {
                 $_SESSION['status'] = 'error';
-                $_SESSION['msg'] = 'Failed to register user. Please try again.';
-                $stmt->close();
-                $conn->close();
-                header("Location: ../register.php");
-                exit();
+                $_SESSION['msg'] = 'Failed to create account. Please try again.';
             }
+
+            $stmt->close();
         }
     }
+
+    $conn->close();
+    header("Location: ../login.php");
+    exit();
 } else {
     header("Location: ../register.php");
     exit();

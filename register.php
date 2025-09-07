@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,7 +20,16 @@
         <div class="login-container">
             <div class="login-content">
                 <h2>Sign Up</h2>
-                <form method="POST" action="#" class="form-content">
+
+                <!-- session messages -->
+                <?php if (isset($_SESSION['status']) && isset($_SESSION['msg'])): ?>
+                    <p style="color: <?= $_SESSION['status'] === 'error' ? 'red' : 'green' ?>;">
+                        <?= $_SESSION['msg']; ?>
+                    </p>
+                    <?php unset($_SESSION['status'], $_SESSION['msg']); ?>
+                <?php endif; ?>
+
+                <form method="POST" action="./actions/create-user.php" class="form-content">
 
                     <div class="name-row">
                         <div class="form-content">
@@ -31,18 +44,23 @@
 
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username" placeholder="Choose a username" required>
+
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" placeholder="Create a password" required>
+
                     <label for="dob">Date of Birth</label>
                     <input type="date" id="dob" name="dob" required>
+
                     <label for="gender">Gender</label>
                     <select id="gender" name="gender" required>
                         <option value="">Select your gender</option>
                         <option value="male">Male</option>
                         <option value="female">Female</option>
                     </select>
+
                     <label for="location">Location</label>
                     <select id="location" name="location" required>
                         <option value="">Select your location</option>

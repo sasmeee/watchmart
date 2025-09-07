@@ -15,11 +15,9 @@ if (session_status() === PHP_SESSION_NONE) {
         <li><a href="/contact.php">Contact Us</a></li>
 
         <?php if (isset($_SESSION['username'])): ?>
-            <!-- User is logged in -->
             <li><a href="/dashboard.php">Dashboard</a></li>
             <li><a href="/logout.php">Logout</a></li>
         <?php else: ?>
-            <!-- User not logged in -->
             <li><a href="/login.php">Login</a></li>
         <?php endif; ?>
     </ul>

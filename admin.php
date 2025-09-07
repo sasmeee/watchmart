@@ -2,12 +2,19 @@
 include './utils/db.php';
 include './components/navbar.php';
 
-if (!isset($_SESSION)) {
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (!isset($_SESSION['username'])) {
+if (!isset($_SESSION['username']) || !isset($_SESSION['role'])) {
     header("Location: login.php");
+    exit();
+}
+
+if ($_SESSION['role'] != 1) {
+    $_SESSION['status'] = 'error';
+    $_SESSION['msg'] = 'You are not authorized to access the admin dashboard!';
+    header("Location: dashboard.php");
     exit();
 }
 ?>
@@ -209,7 +216,7 @@ if (!isset($_SESSION['username'])) {
                     </div>
                 </div>
 
-                <!-- SESSION ALERT -->
+                <!-- session messages -->
                 <?php if (isset($_SESSION['msg'])): ?>
                     <div id="sessionAlert" class="alert <?php echo $_SESSION['status'] === 'success' ? 'alert-success' : 'alert-error'; ?>">
                         <?php echo htmlspecialchars($_SESSION['msg']); ?>
