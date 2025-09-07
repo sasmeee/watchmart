@@ -17,41 +17,41 @@
   height: 18px;
 }
 
-/* Primary (black) */
+/* Primary (rose) */
 .btn-primary {
-  background: #111827;
-  color: #ffffff;
-  border-color: #111827;
+  background: oklch(0.645 0.246 16.439); /* rose */
+  color: oklch(0.969 0.015 12.422); /* light foreground */
+  border-color: oklch(0.645 0.246 16.439);
 }
 .btn-primary img {
-  filter: brightness(0) invert(1); /* make icon white */
+  filter: brightness(0) invert(1); /* keep icons white */
 }
 .btn-primary:hover {
-  background: #1f2937;
+  background: oklch(0.704 0.191 22.216); /* slightly deeper rose */
 }
 
-/* Secondary (light) */
+/* Secondary (muted dark) */
 .btn-secondary {
-  background: #ffffff;
-  color: #111827;
-  border-color: #e5e7eb;
+  background: oklch(0.274 0.006 286.033); /* muted dark */
+  color: oklch(0.985 0 0); /* light text */
+  border-color: oklch(1 0 0 / 10%);
 }
 .btn-secondary img {
-  filter: brightness(0); /* make icon black */
+  filter: brightness(0) invert(1); /* keep icons light */
 }
 .btn-secondary:hover {
-  background: #f9fafb;
+  background: oklch(0.21 0.006 285.885); /* darker hover */
 }
 
-/* Danger (red) */
+/* Danger (red/rose destructive) */
 .btn-danger {
-  background: #dc2626;
-  color: #ffffff;
-  border-color: #dc2626;
+  background: oklch(0.704 0.191 22.216); /* destructive */
+  color: oklch(0.985 0 0); /* light text */
+  border-color: oklch(0.704 0.191 22.216);
 }
 .btn-danger img {
-  filter: brightness(0) invert(1); /* make icon white */
+  filter: brightness(0) invert(1); /* icons white */
 }
 .btn-danger:hover {
-  background: #b91c1c;
+  background: oklch(0.577 0.245 27.325); /* deeper red rose */
 }

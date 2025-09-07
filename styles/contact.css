@@ -1,89 +1,59 @@
-.contact-section {
-    position: relative;
-    z-index: 1;
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 0 20px;
-    text-align: center;
-    color: #fff;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+  gap: 16px;
+  padding-bottom: 60px;
 }
 
-/* Headings - bold iOS-style look */
-.contact-section h2 {
-    font-size: 36px;
-    font-weight: 700; /* bold like iOS */
-    margin-bottom: 10px;
-    text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+.contact-grid > div:first-child,
+.contact-grid > div:last-child {
+  grid-column: span 1;
 }
 
-/* Subtitle - lighter iOS-style */
-.contact-section .subtitle {
-    font-size: 16px;
-    font-weight: 400;
-    color: #d1c7b7;
-    margin-bottom: 40px;
+.contact-container {
+  grid-column: span 10;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 0;
+  width: 100%;
+  gap: 24px;
 }
 
-.contact-cards {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 50px;
+.contact-header h1 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: oklch(0.985 0 0);
 }
 
-/* Glassmorphism cards with subtle shadow */
-.card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px);
-    padding: 30px 20px;
-    border-radius: 25px;
-    width: 260px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+.contact-header h2 {
+  font-size: 1.25rem;
+  color: oklch(0.985 0 0);
 }
 
-/* Hover effect for luxury feel */
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+.contact-header p {
+  color: oklch(0.705 0.015 286.067);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
 }
 
-.card .icon {
-    font-size: 42px;
-    margin-bottom: 15px;
-    color: #ffd700;
+.contact-content {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+  gap: 16px;
 }
 
-.card h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    font-weight: 600; /* medium-bold iOS feel */
-    color: #ffd700;
+.contact-form {
+  grid-column: span 4;
 }
 
-.card p a {
-    text-decoration: none;
-    color: #ffd700;
-    font-weight: 500;
-}
-
-.card p {
-    font-size: 14px;
-    color: #e0d8c0;
-    font-weight: 400; /* light, readable iOS-style text */
-}
-
-.map-container iframe {
-    border-radius: 20px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-}
-
-@media screen and (max-width: 768px) {
-    .contact-cards {
-        flex-direction: column;
-        align-items: center;
-    }
+.contact-map {
+  grid-column: span 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 16px;
 }

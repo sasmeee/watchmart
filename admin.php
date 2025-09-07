@@ -1,6 +1,15 @@
 <?php
 include './utils/db.php';
-session_start();
+include './components/navbar.php';
+
+if (!isset($_SESSION)) {
+    session_start();
+}
+
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -16,8 +25,6 @@ session_start();
 </head>
 
 <body>
-    <?php include './components/navbar.php' ?>
-
     <main>
         <div class="admin-grid">
             <!-- Left empty column -->
@@ -114,25 +121,27 @@ session_start();
                                     <th>Id</th>
                                     <th>Username</th>
                                     <th>Name</th>
+                                    <th>Email</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php
-                                $sql = "SELECT * FROM admins";
+                                $sql = "SELECT * FROM users";
                                 $result = $conn->query($sql);
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
                                 ?>
                                         <tr>
-                                            <td><?php echo $row['aid']; ?></td>
+                                            <td><?php echo $row['id']; ?></td>
                                             <td><?php echo htmlspecialchars($row['username']); ?></td>
                                             <td><?php echo htmlspecialchars($row['name']); ?></td>
+                                            <td><?php echo htmlspecialchars($row['email']); ?></td>
                                             <td class="action-buttons">
                                                 <button
                                                     aria-label="Delete"
                                                     class="btn btn-danger"
-                                                    data-id="<?php echo $row['aid']; ?>"
+                                                    data-id="<?php echo $row['id']; ?>"
                                                     onclick="openDeleteModal(this, 'admin')">
                                                     <img src="./public/delete.svg" alt="delete" height="20">
                                                 </button>
@@ -168,13 +177,13 @@ session_start();
                             </thead>
                             <tbody>
                                 <?php
-                                $sql = "SELECT * FROM users";
+                                $sql = "SELECT * FROM users WHERE role = 0";
                                 $result = $conn->query($sql);
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
                                 ?>
                                         <tr>
-                                            <td><?php echo $row['uid']; ?></td>
+                                            <td><?php echo $row['id']; ?></td>
                                             <td><?php echo htmlspecialchars($row['username']); ?></td>
                                             <td><?php echo htmlspecialchars($row['name']); ?></td>
                                             <td><?php echo htmlspecialchars($row['email']); ?></td>
@@ -183,7 +192,7 @@ session_start();
                                                 <button
                                                     aria-label="Delete"
                                                     class="btn btn-danger"
-                                                    data-id="<?php echo $row['uid']; ?>"
+                                                    data-id="<?php echo $row['id']; ?>"
                                                     onclick="openDeleteModal(this, 'user')">
                                                     <img src="./public/delete.svg" alt="delete" height="20">
                                                 </button>
@@ -272,12 +281,14 @@ session_start();
             'title' => 'Add New Admin',
             'content' => "
             <form method='POST' action='./actions/add-admin.php' class='form-content'>
-                <label>Admin Name</label>
-                <input type='text' name='admin_name' required>
-                <label>Admin Username</label>
-                <input type='text' name='admin_username' required>
-                <label>Admin Password</label>
-                <input type='password' name='admin_password' required>
+                <label>Full Name</label>
+                <input type='text' name='name' required>
+                <label>Email</label>
+                <input type='email' name='email' required>
+                <label>Username</label>
+                <input type='text' name='username' required>
+                <label>Password</label>
+                <input type='password' name='password' required>
                 <button type='submit' class='btn btn-primary'>Create Admin</button>
             </form>"
         ],

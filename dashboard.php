@@ -1,4 +1,13 @@
 <?php
+session_start();
+
+// Protect page: redirect to login if not logged in
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
+
+// Dummy user data for demonstration
 $userId = 101;
 $username = "testuser";
 $name = "John Doe";

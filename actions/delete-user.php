@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION['status'] = 'error';
         $_SESSION['msg'] = 'User ID is required!';
     } else {
-        $stmt = $conn->prepare("DELETE FROM users WHERE uid = ?");
+        $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
         $stmt->bind_param("i", $userId);
 
         if ($stmt->execute()) {

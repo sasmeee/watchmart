@@ -1,0 +1,18 @@
+.card {
+  background-color: oklch(0.21 0.006 285.885);
+  color: oklch(0.985 0 0);
+  border-radius: 0.65rem;
+  border: 1px solid oklch(1 0 0 / 10%);
+  padding: 1.25rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-header {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: oklch(0.985 0 0);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}

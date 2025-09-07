@@ -1,11 +1,11 @@
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.6); /* darker backdrop */
   display: none;
   justify-content: center;
   align-items: center;
-  z-index: 50;
+  z-index: 1000;
 }
 
 .modal.show {
@@ -14,26 +14,26 @@
 
 .modal-content {
   position: relative;
-  background: #ffffff;
+  background: oklch(0.21 0.006 285.885); /* dark card background */
   padding: 1.5rem;
   border-radius: 0.75rem;
   width: 420px;
   max-width: 90%;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border: 1px solid oklch(1 0 0 / 10%); /* subtle border */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   animation: fadeIn 0.3s ease;
 }
 
 .modal-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #111827;
+  color: oklch(0.985 0 0); /* light text */
   margin-bottom: 1rem;
 }
 
 .modal-body {
   font-size: 0.95rem;
-  color: #374151;
+  color: oklch(0.705 0.015 286.067); /* muted text */
 }
 
 .close-btn {
@@ -41,10 +41,16 @@
   top: 0.75rem;
   right: 1rem;
   font-size: 20px;
+  color: oklch(0.985 0 0); /* light text */
+  background: transparent;
+  border: none;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .close-btn:hover {
-  background: #f9fafb;
+  background: oklch(0.274 0.006 286.033); /* muted hover */
 }
 
 .modal-actions {
@@ -55,6 +61,12 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

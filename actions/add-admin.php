@@ -3,19 +3,21 @@ include '../utils/db.php';
 session_start();
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $adminName = $_POST['admin_name'] ?? '';
-    $adminUsername = $_POST['admin_username'] ?? '';
-    $adminPassword = $_POST['admin_password'] ?? '';
+    $adminName = $_POST['name'] ?? '';
+    $adminEmail = $_POST['email'] ?? '';
+    $adminUsername = $_POST['username'] ?? '';
+    $adminPassword = $_POST['password'] ?? '';
+    $adminRole = 1;
 
-    if (empty($adminName) || empty($adminUsername) || empty($adminPassword)) {
+    if (empty($adminName) || empty($adminEmail) || empty($adminUsername) || empty($adminPassword)) {
         $_SESSION['status'] = 'error';
         $_SESSION['msg'] = 'All fields are required!';
     } else {
         $hashedPassword = password_hash($adminPassword, PASSWORD_DEFAULT);
 
-        $sql = "INSERT INTO admins (name, username, password) VALUES (?, ?, ?)";
+        $sql = "INSERT INTO users (name, email, username, password, role) VALUES (?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("sss", $adminName, $adminUsername, $hashedPassword);
+        $stmt->bind_param("ssssi", $adminName, $adminEmail, $adminUsername, $hashedPassword, $adminRole);
 
         if ($stmt->execute()) {
             $_SESSION['status'] = 'success';
