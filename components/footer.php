@@ -5,10 +5,10 @@
     <div class="footer-links">
       <h3>Quick Links</h3>
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">About us</a></li>
-        <li><a href="#">Contact us</a></li>
-        <li><a href="#">Store</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/store.php">Store</a></li>
+        <li><a href="/about.php">About us</a></li>
+        <li><a href="/contact.php">Contact us</a></li>
       </ul>
     </div>
 
