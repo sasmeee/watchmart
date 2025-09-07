@@ -92,6 +92,54 @@
         <div class="hero-image"><img src="images/top-20.webp" width="300" height="300" alt="" />
         </div>
       </div>
+
+      <!-- New Arrivals -->
+      <div class="section">
+        <div class="section-title">New Arrivals</div>
+        <div class="content-box">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top img-fluid" src="images/8.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">Datejust 41</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://zaeger.com.au/rolex-daytona-18k-rose-gold-oysterflex-rubber-strap-116515ln/"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/6.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">Datejust watch Oysterstee</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://www.reddit.com/r/rolex/comments/72nzh4/the_ultimate_guide_to_rolex_bracelets_bands_and/"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/5.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">Rolex GMT-Master II Stainless steel Black</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://everywatch.com/rolex/gmt-master-ii/126710/watch-15186242"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/12.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">Luxury Solid Stainless Steel Watch</h5>
+                  <p class="card-text">.</p>
+                  <a href="https://everywatch.com/rolex/116203/watch-15189129" class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
 </main>
