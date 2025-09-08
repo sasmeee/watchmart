@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION['status'] = 'error';
         $_SESSION['msg'] = 'Admin ID is required!';
     } else {
-        $stmt = $conn->prepare("DELETE FROM admins WHERE aid = ?");
+        $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
         $stmt->bind_param("i", $adminId);
 
         if ($stmt->execute()) {

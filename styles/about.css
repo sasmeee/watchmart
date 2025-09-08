@@ -1,28 +1,38 @@
-.about-section {
-    background-color: black;
-    padding: 40px 0;
-}
-
 .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two equal columns: text + image */
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto; /* center the grid */
-    padding: 0 20px; /* small side padding */
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+  gap: 16px;
+  padding-bottom: 60px;
 }
 
-.about-grid > div:first-child {
-    color: #fff;
-    font-size: 1.2rem;
+.about-grid > div:first-child,
+.about-grid > div:last-child {
+  grid-column: span 1;
 }
 
-.about-grid > div:last-child img {
-    max-width: 100%;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    display: block;
+.about-content {
+  grid-column: span 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+  width: 100%;
+  gap: 24px;
+}
+
+.about-info {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  line-height: 1.8;
+  text-align: center;
+  margin-top: -60px;
+}
+
+.about-image img {
+  height: 256px;
+  width: auto;
+  display: block;
 }

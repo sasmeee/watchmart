@@ -1,4 +1,17 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['username']) || !isset($_SESSION['role'])) {
+    header("Location: login.php");
+    exit();
+}
+
+if ($_SESSION['role'] != 0) {
+    header("Location: admin.php");
+    exit();
+}
+
+// Dummy user data for demonstration
 $userId = 101;
 $username = "testuser";
 $name = "John Doe";
@@ -53,6 +66,16 @@ $gender = "M";
                         </button>
                     </div>
                 </div>
+
+                <!-- session messages -->
+                <?php if (isset($_SESSION['msg'])): ?>
+                    <div id="sessionAlert" class="alert <?php echo $_SESSION['status'] === 'success' ? 'alert-success' : 'alert-error'; ?>">
+                        <?php echo htmlspecialchars($_SESSION['msg']); ?>
+                    </div>
+                    <?php
+                    unset($_SESSION['msg'], $_SESSION['status']);
+                    ?>
+                <?php endif; ?>
             </section>
 
             <!-- Right empty column -->

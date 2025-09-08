@@ -1,72 +1,57 @@
- .login-box {
-      background: #fff;
-      padding: 40px 30px;
-      border-radius: 15px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-      width: 350px;
-      text-align: center;
-    }
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
 
-    .login-box h2 {
-      margin-bottom: 25px;
-      color: #333;
-    }
+.login-content {
+  width: 400px;
+  padding: 2rem;
+  border: 1px solid oklch(1 0 0 / 10%);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  background: oklch(0.21 0.006 285.885);
+  color: oklch(0.985 0 0);
+}
 
-    .input-box {
-      margin-bottom: 20px;
-      text-align: left;
-    }
+.login-content h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: oklch(0.985 0 0);
+  text-align: center;
+}
 
-    .input-box label {
-      font-size: 14px;
-      color: #444;
-      margin-bottom: 6px;
-      display: block;
-    }
+.login-content .form-content {
+  gap: 1rem;
+}
 
-    .input-box input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-      transition: 0.3s;
-    }
+.login-content .extra-links {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: oklch(0.705 0.015 286.067); /* muted text */
+}
 
-    .input-box input:focus {
-      border-color: #4e54c8;
-      outline: none;
-      box-shadow: 0 0 5px rgba(78,84,200,0.4);
-    }
+.login-content .extra-links a {
+  color: oklch(0.645 0.246 16.439); /* rose accent */
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
 
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: #4e54c8;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+.login-content .extra-links a:hover {
+  color: oklch(0.725 0.246 16.439);
+}
 
-    .btn:hover {
-      background: #3b40a0;
-    }
+.name-row {
+    display: flex;
+    gap: 1rem;
+}
 
-    .extra-links {
-      margin-top: 15px;
-      font-size: 14px;
+@media (max-width: 600px) {
+    .name-row {
+        flex-direction: column;
     }
-
-    .extra-links a {
-      color: #4e54c8;
-      text-decoration: none;
-      margin: 0 8px;
-      transition: color 0.3s;
-    }
-
-    .extra-links a:hover {
-      color: #222;
-    }
+}
