@@ -140,6 +140,55 @@
           </div>
         </div>
       </div>
+
+      <!-- Best Deals -->
+      <div class="section">
+        <div class="section-title">Best Deals</div>
+        <div class="content-box">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/11.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">Chrono Chime watches</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://www.watchtime.in/articles/news/1343/omega-chrono-chime-new-watches"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/10.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">Seamaster Planet Ocean watches</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://www.watches-of-switzerland.co.uk/Omega-Seamaster-Planet-Ocean-600M-Mens-43.5mm-Automatic-Co+Axial-Divers-Watch/p/17331284/"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/9.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">OMEGA - Vintage 1970s</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://www.pinterest.com/pin/omega-vintage-1970s-omega-automatic-de-ville-solid-18k-gold-etsy--675117800376895249/"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card col-md-12"> <img class="card-img-top" src="images/3.png" alt="Card image cap">
+                <div class="card-body">
+                  <h5 class="card-title">CASIO Lineage Titanium</h5>
+                  <p class="card-text">&nbsp;</p>
+                  <a href="https://www.amazon.ca/CASIO-LINEAGE-TITANIUM-LIN-164-2AVEF-WATCH/dp/B005KLCPBQ"
+                    class="btn btn-primary">Click here</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
 </main>
