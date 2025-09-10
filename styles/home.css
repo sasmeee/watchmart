@@ -1,0 +1,65 @@
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+  gap: 16px;
+  padding-bottom: 60px;
+}
+
+.home-grid > div:first-child,
+.home-grid > div:last-child {
+  grid-column: span 1;
+}
+
+.home-content {
+  grid-column: span 10;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  width: 100%;
+  gap: 32px;
+}
+
+.home-item-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-sub-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.home-items {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 20px;
+}
+
+.item-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    gap: 12px;
+}
+
+.item-card .discount {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    color: oklch(0.645 0.246 16.439);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.item-card img {
+  width: 225px;
+  height: auto;
+}
+
+.home-hero img{
+  width: 100%;
+  height: auto;
+}
