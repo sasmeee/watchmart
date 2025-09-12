@@ -17,6 +17,17 @@ if ($_SESSION['role'] != 1) {
     header("Location: dashboard.php");
     exit();
 }
+
+$productOptions = "<option value=''>-- Select Product --</option>";
+$prodResult = $conn->query("SELECT prodId, prodName, prodPrice FROM products");
+if ($prodResult && $prodResult->num_rows > 0) {
+    while ($p = $prodResult->fetch_assoc()) {
+        $id = $p['prodId'];
+        $name = htmlspecialchars($p['prodName']);
+        $price = number_format($p['prodPrice'], 2);
+        $productOptions .= "<option value='{$id}' data-price='{$p['prodPrice']}'>{$name} (LKR {$price})</option>";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -34,17 +45,17 @@ if ($_SESSION['role'] != 1) {
 <body>
     <main>
         <div class="admin-grid">
-            <!-- Left empty column -->
+            <!-- left empty column -->
             <div></div>
 
-            <!-- Main admin container -->
+            <!-- main container -->
             <section class="admin-container">
                 <div class="admin-header">
                     <h1>Admin Dashboard</h1>
                     <p>You can manage products, admins and users from here</p>
                 </div>
 
-                <!-- PRODUCT LIST -->
+                <!-- products list -->
                 <div class="product-list">
                     <div class="product-list-header">
                         <h2>Product List</h2>
@@ -112,7 +123,83 @@ if ($_SESSION['role'] != 1) {
                     </div>
                 </div>
 
-                <!-- ADMIN LIST -->
+                <!-- best deals list -->
+                <div class="best-deals-list">
+                    <div class="product-list-header">
+                        <h2>Best Deals List</h2>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Preview</th>
+                                    <th>Price</th>
+                                    <th>Discount %</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $sql = "SELECT bd.id AS slot, bd.discount_percentage, p.prodId, p.prodName, p.prodImage, p.prodPrice
+                                        FROM best_deals bd
+                                        LEFT JOIN products p ON bd.product_id = p.prodId
+                                        ORDER BY bd.id ASC
+                                        ";
+                                $result = $conn->query($sql);
+
+                                if ($result && $result->num_rows > 0) {
+                                    while ($row = $result->fetch_assoc()) {
+                                        $prodName = $row['prodName'] ?? 'Not selected';
+                                        $prodPrice = $row['prodPrice'] ?? 0;
+                                        $discount = $row['discount_percentage'] ?? 0;
+                                        $finalPrice = $prodPrice - ($prodPrice * $discount / 100);
+                                ?>
+                                        <tr>
+                                            <td><?php echo $row['slot']; ?></td>
+                                            <td><?php echo htmlspecialchars($prodName); ?></td>
+                                            <td>
+                                                <?php if ($prodPrice > 0): ?>
+                                                    <img src="<?php echo htmlspecialchars($row['prodImage']); ?>" alt="<?php echo htmlspecialchars($prodName); ?> Preview" height="32">
+                                                <?php else: ?>
+                                                    -
+                                                <?php endif; ?>
+                                            </td>
+                                            <td><?php echo $prodPrice > 0 ? 'LKR ' . number_format($prodPrice, 2) : '-'; ?></td>
+                                            <td><?php echo $discount > 0 ? $discount . '%' : '-'; ?></td>
+                                            <td class="action-buttons">
+                                                <button
+                                                    class="btn btn-secondary"
+                                                    data-slot="<?php echo $row['slot']; ?>"
+                                                    data-product-id="<?php echo $row['prodId']; ?>"
+                                                    data-discount="<?php echo $discount; ?>"
+                                                    onclick="openEditDealModal(this)">
+                                                    <img src="./public/edit.svg" alt="edit" height="20">
+                                                </button>
+                                                <button
+                                                    aria-label="Delete"
+                                                    class="btn btn-danger"
+                                                    data-slot="<?php echo $row['slot']; ?>"
+                                                    onclick="openDeleteModal(this, 'deal')">
+                                                    <img src="./public/delete.svg" alt="delete" height="20">
+                                                </button>
+                                            </td>
+                                        </tr>
+                                <?php
+                                    }
+                                } else {
+                                    echo "<tr><td colspan='7'>No best deals assigned</td></tr>";
+                                }
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- admins list -->
                 <div class="admin-list">
                     <div class="admin-list-header">
                         <h2>Admin List</h2>
@@ -134,7 +221,7 @@ if ($_SESSION['role'] != 1) {
                             </thead>
                             <tbody>
                                 <?php
-                                $sql = "SELECT * FROM users";
+                                $sql = "SELECT * FROM users WHERE role = 1";
                                 $result = $conn->query($sql);
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {
@@ -165,7 +252,7 @@ if ($_SESSION['role'] != 1) {
                     </div>
                 </div>
 
-                <!-- USERS LIST -->
+                <!-- users list -->
                 <div class="users-list">
                     <div class="users-list-header">
                         <h2>Registered Users</h2>
@@ -228,14 +315,13 @@ if ($_SESSION['role'] != 1) {
 
             </section>
 
-            <!-- Right empty column -->
+            <!-- right empty column -->
             <div></div>
         </div>
     </main>
 
     <?php include './components/footer.php' ?>
 
-    <!-- MODALS -->
     <?php
     $modals = [
         [
@@ -324,7 +410,41 @@ if ($_SESSION['role'] != 1) {
                     <button type='submit' class='btn btn-danger'>Yes, Delete</button>
                 </div>
             </form>"
-        ]
+        ],
+        [
+            'id' => 'editDealModal',
+            'title' => 'Edit Deal Slot',
+            'content' => "
+            <form method='POST' action='./actions/edit-deal.php' class='form-content'>
+                <input type='hidden' name='slot_id' id='deal_slot_id'>
+                <label>Product</label>
+                <select name='product_id' id='deal_product_id' required>
+                    {$productOptions}
+                </select>
+                <label>Discount Percentage</label>
+                <input type='number' name='discount_percentage' id='deal_discount' min='0' max='100' step='0.01' required>
+                <div class='price-preview'>
+                    <p>Original Price: <span id='original_price'>-</span></p>
+                    <p>Final Price: <span id='final_price'>-</span></p>
+                </div>
+
+                <button type='submit' class='btn btn-primary'>Update Deal</button>
+            </form>"
+        ],
+        [
+            'id' => 'deleteDealModal',
+            'title' => 'Confirm Deal Removal',
+            'content' => "
+            <p>Are you sure you want to remove this deal?</p>
+            <form method='POST' action='./actions/delete-deal.php' id='deleteDealForm'>
+                <input type='hidden' name='slot_id' id='delete_deal_slot'>
+                <div class='modal-actions'>
+                    <button type='button' class='btn btn-secondary' onclick=\"closeModal('deleteDealModal')\">Cancel</button>
+                    <button type='submit' class='btn btn-danger'>Yes, Remove</button>
+                </div>
+            </form>"
+        ],
+
     ];
 
     foreach ($modals as $modal) {
@@ -336,6 +456,7 @@ if ($_SESSION['role'] != 1) {
     ?>
 
     <script>
+        // Modal open/close functions
         function openModal(id) {
             const modal = document.getElementById(id);
             modal.style.display = "flex";
@@ -348,6 +469,7 @@ if ($_SESSION['role'] != 1) {
             setTimeout(() => modal.style.display = "none", 300);
         }
 
+        // open update modal and set values
         function openUpdateModal(button) {
             document.getElementById('product_id_update').value = button.dataset.id;
             document.getElementById('product_name_update').value = button.dataset.name;
@@ -356,14 +478,65 @@ if ($_SESSION['role'] != 1) {
             openModal('updateProductModal');
         }
 
+        // open delete modal and set id
         function openDeleteModal(button, type) {
             const id = button.dataset.id;
-            if (type === 'product') document.getElementById('delete_product_id').value = id, openModal('deleteProductModal');
-            else if (type === 'admin') document.getElementById('delete_admin_id').value = id, openModal('deleteAdminModal');
-            else if (type === 'user') document.getElementById('delete_user_id').value = id, openModal('deleteUserModal');
+            const slot = button.dataset.slot;
+
+            if (type === 'product') {
+                document.getElementById('delete_product_id').value = id;
+                openModal('deleteProductModal');
+            } else if (type === 'admin') {
+                document.getElementById('delete_admin_id').value = id;
+                openModal('deleteAdminModal');
+            } else if (type === 'user') {
+                document.getElementById('delete_user_id').value = id;
+                openModal('deleteUserModal');
+            } else if (type === 'deal') {
+                document.getElementById('delete_deal_slot').value = slot;
+                openModal('deleteDealModal');
+            }
         }
 
-        // Hide session alert after 5s
+        // open edit deals menu
+        function openEditDealModal(button) {
+            document.getElementById('deal_slot_id').value = button.dataset.slot;
+            document.getElementById('deal_discount').value = button.dataset.discount;
+
+            const productSelect = document.getElementById('deal_product_id');
+            if (button.dataset.productId) {
+                productSelect.value = button.dataset.productId;
+                const price = productSelect.selectedOptions[0]?.dataset.price || 0;
+                document.getElementById('original_price').innerText = "LKR " + parseFloat(price).toFixed(2);
+                const discount = parseFloat(button.dataset.discount) || 0;
+                const finalPrice = price - (price * discount / 100);
+                document.getElementById('final_price').innerText = "LKR " + finalPrice.toFixed(2);
+            } else {
+                productSelect.value = "";
+                document.getElementById('original_price').innerText = "-";
+                document.getElementById('final_price').innerText = "-";
+            }
+
+            openModal('editDealModal');
+        }
+
+        // Update preview live
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'deal_discount' || e.target.id === 'deal_product_id') {
+                const productSelect = document.getElementById('deal_product_id');
+                const price = parseFloat(productSelect.selectedOptions[0]?.dataset.price || 0);
+                const discount = parseFloat(document.getElementById('deal_discount').value || 0);
+                if (price > 0) {
+                    document.getElementById('original_price').innerText = "LKR " + price.toFixed(2);
+                    const finalPrice = price - (price * discount / 100);
+                    document.getElementById('final_price').innerText = "LKR " + finalPrice.toFixed(2);
+                } else {
+                    document.getElementById('original_price').innerText = "-";
+                    document.getElementById('final_price').innerText = "-";
+                }
+            }
+        });
+
         const alertBox = document.getElementById('sessionAlert');
         if (alertBox) setTimeout(() => {
             alertBox.classList.add('fade-out');

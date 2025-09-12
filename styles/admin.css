@@ -35,7 +35,8 @@
 /* ====== CARD STYLE ====== */
 .product-list,
 .admin-list,
-.users-list {
+.users-list,
+.best-deals-list {
   width: 100%;
   padding: 1.5rem;
   background: oklch(0.21 0.006 285.885); /* card background */

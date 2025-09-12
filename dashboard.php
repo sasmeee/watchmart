@@ -1,5 +1,6 @@
 <?php
 session_start();
+include './utils/db.php';
 
 if (!isset($_SESSION['username']) || !isset($_SESSION['role'])) {
     header("Location: login.php");
@@ -11,13 +12,28 @@ if ($_SESSION['role'] != 0) {
     exit();
 }
 
-// Dummy user data for demonstration
-$userId = 101;
-$username = "testuser";
-$name = "John Doe";
-$email = "johndoe@example.com";
-$dob = "2000-05-15";
-$gender = "M";
+$username = $_SESSION['username'];
+
+$stmt = $conn->prepare("SELECT id, username, name, email, date_of_birth, gender 
+                        FROM users 
+                        WHERE username = ?");
+$stmt->bind_param("s", $username);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows === 1) {
+    $user = $result->fetch_assoc();
+    $userId = $user['id'];
+    $username = $user['username'];
+    $name = $user['name'];
+    $email = $user['email'];
+    $dob = $user['date_of_birth'];
+    $gender = $user['gender'];
+} else {
+    session_destroy();
+    header("Location: login.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -55,9 +71,9 @@ $gender = "M";
                                 <img src="./public/user-avatar.svg" alt="avatar" class="avatar">
                             </div>
                             <div class="details">
-                                <p>#username</p>
-                                <p>Name</p>
-                                <p>Email</p>
+                                <p>@<?php echo htmlspecialchars($username); ?></p>
+                                <p><?php echo htmlspecialchars($name); ?></p>
+                                <p><?php echo htmlspecialchars($email); ?></p>
                             </div>
                         </div>
                         <button class="btn btn-primary" onclick="openModal('editProfileModal')">
@@ -89,7 +105,7 @@ $gender = "M";
     $modalId = "editProfileModal";
     $modalTitle = "Edit Profile";
     $modalContent = "
-        <form method='POST' action='#' class='form-content'>
+        <form method='POST' action='./actions/update-user.php' class='form-content'>
             <label>User ID</label>
             <input type='text' name='user_id' value='{$userId}' readonly>
 
@@ -100,7 +116,7 @@ $gender = "M";
             <input type='text' name='name' value='" . htmlspecialchars($name, ENT_QUOTES) . "' required>
 
             <label>Email</label>
-            <input type='email' name='email' value='" . htmlspecialchars($email, ENT_QUOTES) . "' required>
+            <input type='email' name='email' value='" . htmlspecialchars($email, ENT_QUOTES) . "' readonly>
 
             <label>Date of Birth</label>
             <input type='date' name='dob' value='{$dob}' required>
