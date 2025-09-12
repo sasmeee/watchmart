@@ -221,7 +221,7 @@ if ($prodResult && $prodResult->num_rows > 0) {
                             </thead>
                             <tbody>
                                 <?php
-                                $sql = "SELECT * FROM users";
+                                $sql = "SELECT * FROM users WHERE role = 1";
                                 $result = $conn->query($sql);
                                 if ($result && $result->num_rows > 0) {
                                     while ($row = $result->fetch_assoc()) {

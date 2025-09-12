@@ -15,8 +15,8 @@
     <!-- Newsletter -->
     <div class="footer-newsletter">
       <h3>Subscribe to Newsletter</h3>
-      <form class="form-content">
-        <input type="email" placeholder="Enter your email.." required>
+      <form action="../actions/subscribe.php" method="POST" class="form-content">
+        <input type="email" name="email" placeholder="Enter your email.." required>
         <button class="btn btn-primary" type="submit">Subscribe</button>
       </form>
     </div>
