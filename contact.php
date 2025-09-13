@@ -25,7 +25,7 @@
 
                 <div class="contact-content">
                     <div class="card contact-form">
-                        <form method="POST" action="" class="form-content">
+                        <form method="POST" action="./actions/contact-us.php" class="form-content">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" name="name" placeholder="Enter your name" required>
 

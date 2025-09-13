@@ -6,7 +6,7 @@
       <h3>Quick Links</h3>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/store.php">Store</a></li>
+        <li><a href="/shop.php">Shop</a></li>
         <li><a href="/about.php">About us</a></li>
         <li><a href="/contact.php">Contact us</a></li>
       </ul>
@@ -23,5 +23,5 @@
   </div>
 
   <hr>
-  <p class="copyright">Copyright 2025 - WatchMart</p>
+  <p class="copyright">&copy; 2025 - WatchMart</p>
 </footer>
