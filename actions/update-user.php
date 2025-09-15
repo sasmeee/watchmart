@@ -11,9 +11,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $userId = intval($_POST['user_id']);
     $name = trim($_POST['name']);
     $dob = $_POST['dob'];
-    $gender = $_POST['gender'];
+    $genderValue = isset($_POST['gender']) ? intval($_POST['gender']) : null;
 
-    if (empty($name) || empty($dob) || empty($gender)) {
+    if (empty($name) || empty($dob) || $genderValue === null) {
         $_SESSION['msg'] = "All fields are required!";
         $_SESSION['status'] = "error";
         header("Location: ../dashboard.php");
@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt = $conn->prepare("UPDATE users 
                             SET name = ?, date_of_birth = ?, gender = ? 
                             WHERE id = ?");
-    $stmt->bind_param("sssi", $name, $dob, $gender, $userId);
+    $stmt->bind_param("ssii", $name, $dob, $genderValue, $userId);
 
     if ($stmt->execute()) {
         $_SESSION['msg'] = "Profile updated successfully!";
