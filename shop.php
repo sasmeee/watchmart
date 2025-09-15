@@ -50,7 +50,7 @@ $result = $conn->query($sql);
                                 <img src="<?= htmlspecialchars($row['prodImage']) ?>" alt="<?= htmlspecialchars($row['prodName']) ?>">
                                 <h2><?= htmlspecialchars($row['prodName']) ?></h2>
                                 <div class="card-footer">
-                                    <p>$<?= number_format($row['prodPrice'], 2) ?></p>
+                                    <p>LKR <?= number_format($row['prodPrice'], 2) ?></p>
                                     <button class="btn btn-secondary">
                                         <img src="./public/wishlist.svg" alt="wishlist" height="20">
                                     </button>

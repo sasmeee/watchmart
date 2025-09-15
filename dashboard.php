@@ -28,7 +28,7 @@ if ($result->num_rows === 1) {
     $name = $user['name'];
     $email = $user['email'];
     $dob = $user['date_of_birth'];
-    $gender = $user['gender'];
+    $gender = $user['gender']; // 0 or 1
 } else {
     session_destroy();
     header("Location: login.php");
@@ -123,9 +123,8 @@ if ($result->num_rows === 1) {
 
             <label>Gender</label>
             <select name='gender' required>
-                <option value='M' " . ($gender === 'M' ? 'selected' : '') . ">Male</option>
-                <option value='F' " . ($gender === 'F' ? 'selected' : '') . ">Female</option>
-                <option value='O' " . ($gender === 'O' ? 'selected' : '') . ">Other</option>
+                <option value='0' " . ($gender == 0 ? 'selected' : '') . ">Male</option>
+                <option value='1' " . ($gender == 1 ? 'selected' : '') . ">Female</option>
             </select>
 
             <button type='submit' class='btn btn-primary'>Save Changes</button>

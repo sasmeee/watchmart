@@ -45,7 +45,7 @@
                 <div class="item-card">
                   <img src="<?php echo htmlspecialchars($row['prodImage']); ?>" alt="<?php echo htmlspecialchars($row['prodName']); ?>">
                   <p><?php echo htmlspecialchars($row['prodName']); ?></p>
-                  <p class="price">$<?php echo number_format($row['prodPrice'], 2); ?></p>
+                  <p class="price">LKR<?php echo number_format($row['prodPrice'], 2); ?></p>
                 </div>
             <?php
               }
@@ -79,7 +79,7 @@
                   <p class="discount"><?php echo $discount; ?>%</p>
                   <img src="<?php echo htmlspecialchars($row['prodImage']); ?>" alt="<?php echo htmlspecialchars($row['prodName']); ?>">
                   <p><?php echo htmlspecialchars($row['prodName']); ?></p>
-                  <p class="price">$<?php echo number_format($discountedPrice, 2); ?></p>
+                  <p class="price">LKR<?php echo number_format($discountedPrice, 2); ?></p>
                 </div>
             <?php
               }
