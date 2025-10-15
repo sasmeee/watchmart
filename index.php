@@ -7,7 +7,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="X-UA-Compatible" content= "IE=edge">
   <title>WatchMart</title>
   <link rel="stylesheet" href="styles/globals.css">
   <link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
@@ -152,7 +152,7 @@
                   <h5 class="card-title">Chrono Chime watches</h5>
                   <p class="card-text">&nbsp;</p>
                   <a href="https://www.watchtime.in/articles/news/1343/omega-chrono-chime-new-watches"
-                    class="btn btn-primary">Click here</a>
+                    class="btn btn-primary">Click here</a> 
                 </div>
               </div>
             </div>
